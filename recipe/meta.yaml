@@ -1,6 +1,6 @@
 {% set name = "scalapack" %}
-{% set version = "2.2.0" %}
-{% set sha256 = "8862fc9673acf5f87a474aaa71cd74ae27e9bbeee475dbd7292cec5b8bcbdcf3" %}
+{% set version = "2.2.3" %}
+{% set sha256 = "5d93701eca663925e98010dd8d0f45fd79b2191d74e5afa5711d587370a8b9dd" %}
 
 {% set mpi = mpi or 'mpich' %}
 
@@ -14,12 +14,9 @@ source:
   sha256: {{ sha256 }}
   patches:
     - fortran_mangling_cross.patch
-    - high_mem_32bits.patch
-    - cmake_min_version.patch
-    - blacs_cmake_min_version.patch
 
 build:
-  number: 6
+  number: 0
   skip: true  # [win]
   skip: true  # [mpi == 'mvapich' and target_platform not in ('linux-64', 'linux-aarch64')]
   run_exports:
