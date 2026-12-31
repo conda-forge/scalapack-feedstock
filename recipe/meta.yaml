@@ -1,6 +1,6 @@
 {% set name = "scalapack" %}
-{% set version = "2.2.0" %}
-{% set sha256 = "40b9406c20735a9a3009d863318cb8d3e496fb073d201c5463df810e01ab2a57" %}
+{% set version = "2.2.3" %}
+{% set sha256 = "5d93701eca663925e98010dd8d0f45fd79b2191d74e5afa5711d587370a8b9dd" %}
 
 {% set mpi = mpi or 'mpich' %}
 
@@ -10,16 +10,13 @@ package:
 
 source:
   fn: {{ name }}-{{ version }}.tar.gz
-  url: http://www.netlib.org/{{ name }}/{{ name }}-{{ version }}.tgz
+  url: https://github.com/Reference-ScaLAPACK/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
   sha256: {{ sha256 }}
   patches:
     - fortran_mangling_cross.patch
-    - high_mem_32bits.patch
-    - cmake_min_version.patch
-    - blacs_cmake_min_version.patch
 
 build:
-  number: 6
+  number: 0
   skip: true  # [win]
   skip: true  # [mpi == 'mvapich' and target_platform not in ('linux-64', 'linux-aarch64')]
   run_exports:
